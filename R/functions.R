@@ -7,7 +7,7 @@
 create_table_statistics_stats <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.numeric)) |>
-    pivot_longer(cols = tidyr::everything()) |>
+    tidyr::pivot_longer(cols = tidyselect::everything()) |>
     dplyr::group_by(name) |>
     dplyr::summarise(dplyr::across(
       value,

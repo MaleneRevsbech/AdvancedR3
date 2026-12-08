@@ -19,19 +19,6 @@ cv_risk <- tar_read(cv_risk)
 ## Making a table
 
 ```{r}
-# A test
-cv_risk |>
-  dplyr::select(where(is.numeric)) |>
-  pivot_longer(cols = everything()) |>
-  group_by(name) |>
-  summarise(across(
-    value,
-    list(
-      mean = mean,
-      sd = sd
-    )
-  ))
-
 #Run it 
 source(here::here("R/functions.R"))
 
