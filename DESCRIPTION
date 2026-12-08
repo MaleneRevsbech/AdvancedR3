@@ -5,3 +5,6 @@ Version: 0.0.1
 Encoding: UTF-8
 URL: https://github.com/MaleneRevsbech/AdvancedR3
 BugReports: https://github.com/MaleneRevsbech/AdvancedR3/issues
+Imports: 
+    fs,
+    here
