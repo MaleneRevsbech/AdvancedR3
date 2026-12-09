@@ -36,7 +36,7 @@ create_plots_count <- function(data) {
     ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name)) +
-    ggplot2::scale_discrete_manual(c("red", "blue")) +
     ggplot2::theme_classic() +
-    ggplot2::labs(x = "Answer", y = "Number")
+    ggplot2::labs(x = "Answer", y = "Number") +
+    ggplot2::scale_fill_manual(values = c("red", "purple"))
 }
