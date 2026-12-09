@@ -25,3 +25,16 @@ source(here::here("R/functions.R"))
 create_table_statistics_stats(targets::tar_read(cv_risk)) 
 
 ```
+
+## Plot of counts
+
+```{r}
+cv_risk |> 
+  dplyr::select(tidyselect::where(is.logical)) |> 
+  tidyr::pivot_longer(cols = tidyr::everything()) |> 
+  ggplot2::ggplot(aes(x = value)) + 
+  ggplot2::geom_bar() + 
+  ggplot2::facet_wrap(ggplot2::vars(name))
+
+```
+
