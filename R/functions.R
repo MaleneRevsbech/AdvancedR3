@@ -62,3 +62,17 @@ fit_model <- function(data, model) {
       model = deparse(model, width.cutoff = 200), .before = dplyr::everything()
     )
 }
+
+#' Function to run multiple models given a list of formulas
+#'
+#' @param data a data frame
+#'
+#' @returns a tibble with all model results
+fit_all_models <- function(data) {
+  list(
+    outcome_death ~ score2_10y,
+    outcome_death ~ ascvd_pce_10y
+  ) |>
+    purrr::map(\(model) fit_model(data, model)) |>
+    purrr::list_rbind()
+}
