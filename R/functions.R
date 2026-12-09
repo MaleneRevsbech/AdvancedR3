@@ -40,3 +40,25 @@ create_plots_count <- function(data) {
     ggplot2::labs(x = "Answer", y = "Number") +
     ggplot2::scale_fill_manual(values = c("red", "purple"))
 }
+
+#' A function to fit a glm model and print the results nicely
+#'
+#' @param data a data frame
+#' @param model he model formula
+#'
+#' @returns a model object
+fit_model <- function(data, model) {
+  data |>
+    dplyr::select(all.vars(model)) |>
+    dplyr::mutate(
+      dplyr::across(dplyr::where(is.numeric), \(x) as.vector(scale(x)))
+    ) |>
+    stats::glm(
+      formula = model,
+      family = stats::binomial(link = logit)
+    ) |>
+    broom::tidy(exponentiate = TRUE) |>
+    dplyr::mutate(
+      model = deparse(model, width.cutoff = 200), .before = dplyr::everything()
+    )
+}

@@ -72,3 +72,9 @@ fitted_model |>
     model = deparse(model, width.cutoff = 200), .before = dplyr::everything()
   )
 ```
+
+
+```{r}
+targets::tar_read(cv_risk) |>
+  fit_model(outcome_death ~ score2_10y)
+```
