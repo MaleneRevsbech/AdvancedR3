@@ -22,3 +22,18 @@ create_table_statistics_stats <- function(data) {
     dplyr::mutate(MeanSD = glue::glue("{MEAN} ({SD})")) |>
     dplyr::select(-MEAN, -SD)
 }
+
+#' function to create a plot of the data
+#'
+#' @param data data with CV risk factors
+#'
+#' @returns a plot object
+create_plots_count <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(cols = tidyr::everything()) |>
+    ggplot2::ggplot(aes(x = value, fill = value)) +
+    ggplot2::geom_bar() +
+    ggplot2::facet_wrap(ggplot2::vars(name)) +
+    ggplot2::scale_discrete_manual(c("red", "blue"))
+}
