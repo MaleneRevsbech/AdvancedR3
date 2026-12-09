@@ -29,6 +29,6 @@ tar_read(table_descriptive_stats) |>
 
 ```{r}
 #| label: tbl-plot-count
-#| tbl-cap: "Binary variable counts"
+#| fig-cap: "Binary variable counts"
 tar_read(plot_counts)
 ```
