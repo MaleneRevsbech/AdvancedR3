@@ -15,5 +15,10 @@ create_table_statistics_stats <- function(data) {
         mean = mean,
         sd = sd
       )
-    ))
+    )) |>
+    dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), ~ round(., 2))) |>
+    dplyr::rename_with(.cols = dplyr::everything(), ~ stringr::str_replace_all(., pattern = "value_", replacement = "")) |>
+    dplyr::rename_with(.cols = dplyr::everything(), ~ toupper(.)) |>
+    dplyr::mutate(MeanSD = glue::glue("{MEAN} ({SD})")) |>
+    dplyr::select(-MEAN, -SD)
 }

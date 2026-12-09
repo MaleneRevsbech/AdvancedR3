@@ -62,5 +62,9 @@ list(
   tar_quarto(
     name = report,
     path = "docs/report.qmd"
+  ),
+  tar_target(
+    name = table_descriptive_stats,
+    command = create_table_statistics_stats(cv_risk)
   )
 )

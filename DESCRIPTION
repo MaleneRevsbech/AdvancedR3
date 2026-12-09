@@ -9,6 +9,8 @@ Imports:
     dplyr,
     fs,
     here,
+    knitr,
+    stringr,
     tarchetypes,
     targets,
     tidyr,

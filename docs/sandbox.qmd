@@ -22,5 +22,6 @@ cv_risk <- tar_read(cv_risk)
 #Run it 
 source(here::here("R/functions.R"))
 
-create_table_statistics_stats(targets::tar_read(cv_risk))
+create_table_statistics_stats(targets::tar_read(cv_risk)) 
+
 ```
