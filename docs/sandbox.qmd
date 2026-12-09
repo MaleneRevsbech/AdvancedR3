@@ -2,6 +2,8 @@
 title: "Draft Quarto document"
 author: "Your Name"
 format: html
+editor_options: 
+  chunk_output_type: console
 ---
 
 ## Header 1
@@ -28,6 +30,45 @@ create_table_statistics_stats(targets::tar_read(cv_risk))
 ## Plot of counts
 
 ```{r}
+create_plots_count(targets::tar_read(cv_risk))
+```
 
-create_plots_count(targets::tar_read(cv_risk)) 
+
+## Building up one model
+
+```{r}
+model <- outcome_death ~ score2_10y
+# str(model)
+# all.vars(model)
+
+data <- cv_risk
+
+subsetted_data <- data |>
+  dplyr::select(all.vars(model))
+
+transformed_data <- subsetted_data |>
+  dplyr::mutate(
+    dplyr::across(dplyr::where(is.numeric), \(x) as.vector(scale(x)))
+  )
+
+#   \(x) = whatever name that selected column has
+```
+
+
+```{r}
+fitted_model <- glm(
+  formula = model,
+  data = transformed_data,
+  family = binomial(link = logit)
+)
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE)
+# Dette er OR, hvad vi gerne vil hvad
+
+fitted_model |>
+  broom::tidy(exponentiate = TRUE) |>
+  dplyr::mutate(
+    model = deparse(model, width.cutoff = 200), .before = dplyr::everything()
+  )
 ```
