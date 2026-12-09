@@ -29,5 +29,5 @@ create_table_statistics_stats(targets::tar_read(cv_risk))
 
 ```{r}
 
-create_plots_count(targets::tar_read(cv_risk))
+create_plots_count(targets::tar_read(cv_risk)) 
 ```

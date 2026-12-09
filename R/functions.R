@@ -32,8 +32,11 @@ create_plots_count <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
     tidyr::pivot_longer(cols = tidyr::everything()) |>
+    dplyr::mutate(name = snakecase::to_sentence_case(name)) |>
     ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name)) +
-    ggplot2::scale_discrete_manual(c("red", "blue"))
+    ggplot2::scale_discrete_manual(c("red", "blue")) +
+    ggplot2::theme_classic() +
+    ggplot2::labs(x = "Answer", y = "Number")
 }
