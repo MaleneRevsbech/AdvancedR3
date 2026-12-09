@@ -32,7 +32,7 @@ create_plots_count <- function(data) {
   data |>
     dplyr::select(tidyselect::where(is.logical)) |>
     tidyr::pivot_longer(cols = tidyr::everything()) |>
-    ggplot2::ggplot(aes(x = value, fill = value)) +
+    ggplot2::ggplot(ggplot2::aes(x = value, fill = value)) +
     ggplot2::geom_bar() +
     ggplot2::facet_wrap(ggplot2::vars(name)) +
     ggplot2::scale_discrete_manual(c("red", "blue"))
