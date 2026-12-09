@@ -32,4 +32,3 @@ tar_read(table_descriptive_stats) |>
 #| tbl-cap: "Binary variable counts"
 tar_read(plot_counts)
 ```
-
