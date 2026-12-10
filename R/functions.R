@@ -1,3 +1,17 @@
+#' A function to round numeric columns
+#'
+#' @param data the tibble
+#' @param digits the number of digits to round to
+#'
+#' @returns a tibble
+round_numeric_columns <- function(data, digits) {
+  data |>
+    dplyr::mutate(dplyr::across(
+      tidyselect::where(is.numeric), \(x) round(x, digits)
+    ))
+}
+
+
 #' Function to calculate summary statistics for a table and also making it long format
 #'
 #' @param data a data frame with cv data
@@ -86,18 +100,8 @@ fit_all_models <- function(data) {
       outcome = stringr::word(model, 1),
       predictor = stringr::word(model, 3),
       .before = tidyselect::everything()
-    )
+    ) |>
+    round_numeric_columns(2)
 }
 
-#' A function to round numeric columns
-#'
-#' @param data the tibble
-#' @param digits the number of digits to round to
-#'
-#' @returns a tibble
-round_numeric_columns <- function(data, digits) {
-  data |>
-    dplyr::mutate(dplyr::across(
-      tidyselect::where(is.numeric), \(x) round(x, digits)
-    ))
-}
+

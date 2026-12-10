@@ -44,15 +44,15 @@ tar_read(plot_counts)
 tar_read(model_results) |>
   dplyr::filter(stringr::str_detect(predictor, term)) |>
   dplyr::select(-c(term, statistic, p.value)) |>
-  round_numeric_columns(2) |>
   dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"), .after = tidyselect::everything()) |>
   dplyr::select(-estimate, -std.error) |>
   dplyr::rename_with(
     \(x) snakecase::to_sentence_case(x),
     tidyselect::everything()
   ) |>
-  mutate(adjustment = purrr::map_chr(Model, \(x) stringr::word(x, start = 5:20) |>
+  dplyr::mutate(adjustment = purrr::map_chr(Model, \(x) stringr::word(x, start = 5:20) |>
     stringr::str_subset("\\+", negate = TRUE) |>
     stringr::str_c(collapse = ","))) |>
   knitr::kable()
 ```
+

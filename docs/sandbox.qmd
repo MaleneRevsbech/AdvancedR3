@@ -103,12 +103,44 @@ list(
 
 
 fit_all_models(tar_read(cv_risk))
-
 ```
 
-## Extracting info from the formula
 
 ```{r}
+targets::tar_read(model_results) |>
+  dplyr::filter(stringr::str_detect(predictor, term)) |>
+  dplyr::select(-c(term, statistic, p.value)) |>
+  round_numeric_columns(2) |>
+  dplyr::mutate(estimate_se = glue::glue("{estimate} ({std.error})"), .after = tidyselect::everything()) |>
+  dplyr::select(-estimate, -std.error) |>
+  dplyr::rename_with(
+    \(x) snakecase::to_sentence_case(x),
+    tidyselect::everything()
+  ) |>
+  dplyr::mutate(adjustment = purrr::map_chr(Model, \(x) stringr::word(x, start = 5:20) |>
+    stringr::str_subset("\\+", negate = TRUE) |>
+    stringr::str_c(collapse = ",")))
+```
 
+## Figure of model results
 
-
+```{r}
+tar_read(model_results) |>
+  dplyr::filter(stringr::str_detect(term, predictor)) |>
+  dplyr::mutate(model = dplyr::case_when(
+    stringr::str_count(model, "\\w+") > 3 ~ "Adjusted", # if more than 3 words, its the adjusted model
+    .default = "Unadjusted"
+  )) |>
+  ggplot2::ggplot(ggplot2::aes(
+    y = predictor,
+    x = estimate,
+    xmin = estimate - std.error,
+    xmax = estimate + std.error,
+    colour = model
+  )) +
+  ggplot2::geom_pointrange(position = ggplot2::position_dodge(
+    width = 0.2
+  )) +
+  ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+  ggplot2::facet_grid(cols = dplyr::vars(outcome))
+```
