@@ -16,7 +16,8 @@ create_table_statistics_stats <- function(data) {
         sd = sd
       )
     )) |>
-    dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), ~ round(., 2))) |>
+    round_numeric_columns(2) |>
+    # dplyr::mutate(dplyr::across(tidyselect::where(is.numeric), ~ round(., 2))) |>
     dplyr::rename_with(.cols = dplyr::everything(), ~ stringr::str_replace_all(., pattern = "value_", replacement = "")) |>
     dplyr::rename_with(.cols = dplyr::everything(), ~ toupper(.)) |>
     dplyr::mutate(MeanSD = glue::glue("{MEAN} ({SD})")) |>
@@ -83,7 +84,20 @@ fit_all_models <- function(data) {
     purrr::list_rbind() |>
     dplyr::mutate(
       outcome = stringr::word(model, 1),
-      prector = stringr::word(model, 3),
+      predictor = stringr::word(model, 3),
       .before = tidyselect::everything()
     )
+}
+
+#' A function to round numeric columns
+#'
+#' @param data the tibble
+#' @param digits the number of digits to round to
+#'
+#' @returns a tibble
+round_numeric_columns <- function(data, digits) {
+  data |>
+    dplyr::mutate(dplyr::across(
+      tidyselect::where(is.numeric), \(x) round(x, digits)
+    ))
 }
