@@ -3,7 +3,7 @@ title: "Draft Quarto document"
 author: "Your Name"
 format: html
 editor_options: 
-  chunk_output_type: console
+  chunk_output_type: inline
 ---
 
 ## Header 1
@@ -103,4 +103,18 @@ list(
 
 
 fit_all_models(tar_read(cv_risk))
+
 ```
+
+## Extracting info from the formula
+
+```{r}
+tar_read(model_results) 
+  
+  
+
+  
+  dplyr::filter(str_detect("predictor", term)) |> 
+
+```
+
