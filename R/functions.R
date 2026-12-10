@@ -105,3 +105,33 @@ fit_all_models <- function(data) {
 }
 
 
+#' Function to modift data and generate a whiskers plot (forest plot) of model results
+#'
+#' @param results logistic model results
+#'
+#' @returns a ggplot with whiskers
+create_plot_model_results <- function(results) {
+  ggplot_res <- results |>
+    dplyr::filter(stringr::str_detect(term, predictor)) |>
+    dplyr::mutate(model = dplyr::case_when(
+      stringr::str_count(model, "\\w+") > 3 ~ "Adjusted", # if more than 3 words, its the adjusted model
+      .default = "Unadjusted"
+    )) |>
+    ggplot2::ggplot(ggplot2::aes(
+      y = predictor,
+      x = estimate,
+      xmin = estimate - std.error,
+      xmax = estimate + std.error,
+      colour = model
+    )) +
+    ggplot2::geom_pointrange(position = ggplot2::position_dodge(
+      width = 0.2
+    )) +
+    ggplot2::geom_vline(xintercept = 1, linetype = "dashed") +
+    ggplot2::facet_grid(cols = dplyr::vars(outcome)) +
+    ggplot2::theme_minimal() +
+    ggplot2::labs(x = "Odds Ratio", y = "Predictor") +
+    ggplot2::scale_color_viridis_d()
+
+  return(ggplot_res)
+}
