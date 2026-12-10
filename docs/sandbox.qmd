@@ -102,9 +102,5 @@ list(
   purrr::list_rbind()
 
 
-
-
-
-
 fit_all_models(tar_read(cv_risk))
 ```
